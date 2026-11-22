@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rucurrú! · Ranking</title>
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--bg:#bfb8aa;--card:#faf7f0;--ink:#2c3038;--muted:#5d6370;--coo:#76589a;--neck:#4f8a74;--row:#ece6da;--disp:"Gluten","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);padding:14px;
+  background:#bdb6a8 linear-gradient(90deg,#a9a294 2px,transparent 2px) 0 0/54px 34px,linear-gradient(#a9a294 2px,transparent 2px) 0 0/54px 34px}
+.card{max-width:420px;margin:0 auto;background:var(--card);border-radius:24px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+h1{font-family:var(--disp);font-size:30px;margin:0;color:var(--neck);text-shadow:2px 3px 0 #76589a;text-align:center}
+.sub{margin:2px 0 12px;text-align:center;color:var(--muted);font-weight:800}
+.tabs{display:flex;gap:6px;justify-content:center;margin:0 0 10px}
+.tabs button{border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:800;background:var(--row);color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--coo);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--neck);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+li{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--row);font-weight:800}
+.p{width:26px;text-align:center;color:var(--muted)}.nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc{font-variant-numeric:tabular-nums}
+.note{text-align:center;color:var(--muted);font-weight:700}
+a.play{display:block;margin:12px auto 0;text-align:center;font-family:var(--disp);font-size:20px;color:#fff;background:var(--neck);border-radius:16px;padding:8px;text-decoration:none;box-shadow:0 4px 0 #2f5a49}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Rucurrú!</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"><p class="note">…</p></div>
+  <a class="play" id="play" href="./" target="_top"></a>
+</main>
+<script>
+const Q=new URLSearchParams(location.search);
+const L={gl:{sub:'Ranking do reto do día',today:'Hoxe',yest:'Onte',none:'Aínda ninguén xogou hoxe.',err:'Non se puido cargar o ranking.',play:'Xogar'},
+ es:{sub:'Ranking del reto del día',today:'Hoy',yest:'Ayer',none:'Aún no ha jugado nadie hoy.',err:'No se pudo cargar el ranking.',play:'Jugar'},
+ ca:{sub:'Rànquing del repte del dia',today:'Avui',yest:'Ahir',none:'Encara no hi ha jugat ningú avui.',err:'No s’ha pogut carregar el rànquing.',play:'Jugar'},
+ eu:{sub:'Eguneko erronkaren sailkapena',today:'Gaur',yest:'Atzo',none:'Gaur oraindik inork ez du jolastu.',err:'Ezin izan da sailkapena kargatu.',play:'Jolastu'}};
+let lang=Q.get('lang');if(!L[lang]){try{lang=localStorage.getItem('rucurru-lang')}catch(e){}if(!L[lang])lang='gl'}
+const t=k=>L[lang][k];document.documentElement.lang=lang;
+const n=Math.max(1,Math.min(50,parseInt(Q.get('n'))||10));
+const C=window.RUCURRU_CONFIG||{};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const days={hoxe:iso(new Date()),onte:iso(new Date(Date.now()-864e5))};
+let p=Q.get('p')||'hoxe';if(p==='hoy'||p==='today')p='hoxe';if(p==='ayer'||p==='yesterday')p='onte';
+document.getElementById('sub').textContent=t('sub');document.getElementById('play').textContent='🕊️ '+t('play');
+const list=document.getElementById('list');
+async function load(day){
+  list.innerHTML='<p class="note">…</p>';
+  if(!C.url||!C.key){list.innerHTML=`<p class="note">${t('err')}</p>`;return}
+  try{const r=await fetch(`${C.url}/rest/v1/ruc_reto?select=nome,puntos&dia=eq.${day}&order=puntos.desc,creado.asc&limit=${n}`,{headers:{apikey:C.key}});
+    if(!r.ok)throw 0;const rows=await r.json();
+    if(!rows.length){list.innerHTML=`<p class="note">${t('none')}</p>`;return}
+    const ol=document.createElement('ol');
+    rows.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML=`<span class="p">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm"></span><span class="sc">★ ${x.puntos}</span>`;
+      li.querySelector('.nm').textContent=x.nome;ol.appendChild(li)});
+    list.innerHTML='';list.appendChild(ol);
+  }catch(e){list.innerHTML=`<p class="note">${t('err')}</p>`}
+}
+const tabs=document.getElementById('tabs');
+const day=/^\d{4}-\d{2}-\d{2}$/.test(p)?p:(days[p]||days.hoxe);
+[['today','hoxe'],['yest','onte']].forEach(([k,id])=>{const b=document.createElement('button');b.textContent=t(k);if(days[id]===day)b.className='on';
+  b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.className='');b.className='on';load(days[id])};tabs.appendChild(b)});
+load(day);
+</script>
+</body>
+</html>
