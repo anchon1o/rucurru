@@ -186,7 +186,7 @@ h2{font-family:"Gluten","Nunito",cursive;font-weight:800;font-size:30px;line-hei
 .tg button:focus-visible{outline:3px solid var(--fly);outline-offset:2px}
 .left #controls{flex-direction:row-reverse}
 .left #mini{right:auto;left:8px;top:auto;bottom:96px}
-.sectT{font-family:"Gluten","Nunito",cursive;font-size:18px;margin:4px 0 0;text-align:left;color:var(--coo);list-style:none}
+.sectT{font-family:var(--disp);font-weight:800;font-size:18px;margin:8px 0 0 6px;text-align:left;color:var(--coo);list-style:none}
 pre.share{font-family:"Nunito",sans-serif;font-weight:700;background:var(--bg);border-radius:12px;padding:10px;text-align:left;white-space:pre-wrap;margin:0 0 12px}
 </style>
 <style id="polish">
@@ -226,6 +226,8 @@ details.howto{text-align:left;border-top:2px dashed var(--line);padding-top:8px}
 details.howto summary{cursor:pointer;font-weight:800;color:var(--coo);list-style:none;text-align:center;padding:4px}
 details.howto summary::-webkit-details-marker{display:none}
 details.howto .help{border:0;padding-top:4px}
+.newver{display:block;margin:8px auto 0;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;background:#e9c46a;color:#2c3038;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:pop .4s both}
+.newver[hidden]{display:none}
 .byline{margin:8px 0 0;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px}
 /* HUD */
 #hud{gap:5px;right:50px}
@@ -329,7 +331,8 @@ details.howto .help{border:0;padding-top:4px}
         <button class="sb" id="mSet"><span>⚙️</span><b data-i="settings"></b></button>
       </div>
       <details class="howto"><summary data-i="howto"></summary><div class="help" id="helpBox"></div></details>
-      <p class="byline">by ancho</p>
+      <p class="byline">by ancho · <span id="ver"></span></p>
+      <button class="newver" id="newVer" hidden></button>
     </div>
   </div>
 
@@ -588,6 +591,10 @@ Object.assign(T.gl,{"rank": "Ranking", "howto": "Como se xoga?", "yourName": "O 
 Object.assign(T.es,{"rank": "Ranking", "howto": "¿Cómo se juega?", "yourName": "Tu nombre", "sendRank": "Enviar", "sent": "Ya habías enviado el reto de hoy.", "rankErr": "No se pudo cargar el ranking.", "noRank": "Aún no ha jugado nadie. ¡Sé la primera paloma!", "today": "Hoy", "yesterday": "Ayer"});
 Object.assign(T.ca,{"rank": "Rànquing", "howto": "Com s’hi juga?", "yourName": "El teu nom", "sendRank": "Enviar", "sent": "Ja havies enviat el repte d’avui.", "rankErr": "No s’ha pogut carregar el rànquing.", "noRank": "Encara no hi ha jugat ningú. Sigues el primer colom!", "today": "Avui", "yesterday": "Ahir"});
 Object.assign(T.eu,{"rank": "Sailkapena", "howto": "Nola jolasten da?", "yourName": "Zure izena", "sendRank": "Bidali", "sent": "Gaurko erronka bidalita zenuen.", "rankErr": "Ezin izan da sailkapena kargatu.", "noRank": "Oraindik inork ez du jolastu. Izan lehen usoa!", "today": "Gaur", "yesterday": "Atzo"});
+Object.assign(T.gl,{"part2": "Segunda parte", "part1": "Fin da primeira parte!", "p_torre": "A Torre", "o_k_sunbather": "Acerta en {n} bañistas", "o_k_traveller": "Acerta en {n} viaxeiras con maleta", "o_k_costume": "Acerta en {n} disfraces", "o_k_runner": "Acerta en {n} corredoras", "a_stars": "Todas as estrelas", "c9a": "Chega o verán e a bandada baixa á praia. Toallas, crema e xente moi quieta.", "c9b": "Os bañistas non se moven: dianas perfectas. Coidado coas gaivotas.", "c10a": "Na estación todo o mundo vai con présa e maleta.", "c10b": "Cando soe o aviso, sae da vía: o tren non para por unha pomba.", "c11a": "É Entroido e a cidade está chea de disfraces.", "c11b": "Ninguén sabe quen vai debaixo da máscara, pero todos teñen cabeza.", "c12a": "Noite de San Xoán: cacharelas, sardiñas e moito fume.", "c12b": "Non voes por riba do lume e aproveita as sardiñas das grellas.", "c13a": "Hoxe hai maratón e a estrada está chea de corredoras.", "c13b": "Van moi rápido: apunta por diante delas.", "c14a": "A Gaivota Xefa volveu e fíxose forte na Torre de Hércules.", "c14b": "Xunta a bandada e bótaa do faro dunha vez. Vai vento!"});
+Object.assign(T.es,{"part2": "Segunda parte", "part1": "¡Fin de la primera parte!", "p_torre": "La Torre", "o_k_sunbather": "Acierta en {n} bañistas", "o_k_traveller": "Acierta en {n} viajeras con maleta", "o_k_costume": "Acierta en {n} disfraces", "o_k_runner": "Acierta en {n} corredoras", "a_stars": "Todas las estrellas", "c9a": "Llega el verano y la bandada baja a la playa. Toallas, crema y gente muy quieta.", "c9b": "Los bañistas no se mueven: dianas perfectas. Cuidado con las gaviotas.", "c10a": "En la estación todo el mundo va con prisa y maleta.", "c10b": "Cuando suene el aviso, sal de la vía: el tren no para por una paloma.", "c11a": "Es Carnaval y la ciudad está llena de disfraces.", "c11b": "Nadie sabe quién va bajo la máscara, pero todos tienen cabeza.", "c12a": "Noche de San Juan: hogueras, sardinas y mucho humo.", "c12b": "No vueles por encima del fuego y aprovecha las sardinas de las parrillas.", "c13a": "Hoy hay maratón y la carretera está llena de corredoras.", "c13b": "Van muy rápido: apunta por delante de ellas.", "c14a": "La Gaviota Jefa ha vuelto y se ha hecho fuerte en la Torre de Hércules.", "c14b": "Reúne a la bandada y échala del faro de una vez. ¡Hace viento!"});
+Object.assign(T.ca,{"part2": "Segona part", "part1": "Fi de la primera part!", "p_torre": "La Torre", "o_k_sunbather": "Encerta {n} banyistes", "o_k_traveller": "Encerta {n} viatgeres amb maleta", "o_k_costume": "Encerta {n} disfresses", "o_k_runner": "Encerta {n} corredores", "a_stars": "Totes les estrelles", "c9a": "Arriba l’estiu i l’estol baixa a la platja. Tovalloles, crema i gent molt quieta.", "c9b": "Els banyistes no es mouen: dianes perfectes. Compte amb les gavines.", "c10a": "A l’estació tothom va amb pressa i maleta.", "c10b": "Quan soni l’avís, surt de la via: el tren no s’atura per un colom.", "c11a": "És Carnaval i la ciutat és plena de disfresses.", "c11b": "Ningú sap qui hi ha sota la màscara, però tothom té cap.", "c12a": "Nit de Sant Joan: fogueres, sardines i molt de fum.", "c12b": "No volis per sobre del foc i aprofita les sardines de les graelles.", "c13a": "Avui hi ha marató i la carretera és plena de corredores.", "c13b": "Van molt de pressa: apunta per davant seu.", "c14a": "La Gavina Cap ha tornat i s’ha fet forta a la Torre d’Hèrcules.", "c14b": "Reuneix l’estol i fes-la fora del far d’una vegada. Fa vent!"});
+Object.assign(T.eu,{"part2": "Bigarren zatia", "part1": "Lehen zatiaren amaiera!", "p_torre": "Dorrea", "o_k_sunbather": "Asmatu {n} bainularitan", "o_k_traveller": "Asmatu {n} maletadun bidaiaritan", "o_k_costume": "Asmatu {n} mozorrotan", "o_k_runner": "Asmatu {n} korrikalaritan", "a_stars": "Izar guztiak", "c9a": "Uda iritsi da eta taldea hondartzara jaitsi da. Eskuoihalak, krema eta jende geldia.", "c9b": "Bainulariak ez dira mugitzen: itu ezin hobeak. Kontuz kaioekin.", "c10a": "Geltokian denak presaka eta maletarekin dabiltza.", "c10b": "Abisua jotzen duenean, atera trenbidetik: trena ez da uso batengatik gelditzen.", "c11a": "Inauteriak dira eta hiria mozorroz beteta dago.", "c11b": "Inork ez daki nor dagoen maskararen azpian, baina denek dute burua.", "c12a": "San Juan gaua: suak, sardinak eta ke asko.", "c12b": "Ez egin hegan suaren gainetik eta aprobetxatu parrillako sardinak.", "c13a": "Gaur maratoia dago eta errepidea korrikalariz beteta dago.", "c13b": "Oso azkar doaz: apuntatu haien aurrera.", "c14a": "Kaio Buruzagia itzuli da eta Herkulesen Dorrean gotortu da.", "c14b": "Bildu taldea eta bota ezazu itsasargitik behingoz. Haizea dabil!"});
 /* ---------- Textos dos temas ---------- */
 Object.assign(T.gl,{cal:"Calendario",try:"Probar",practice:"Proba: non conta para o reto",thisWeek:"Esta semana",
 th_magosto:"Magosto",th_outono:"Outono",th_nadal:"Nadal",th_aninovo:"Aninovo",th_reis:"Reis",th_inverno:"Inverno",th_entroido:"Entroido",th_primavera:"Primavera",
@@ -669,11 +676,15 @@ sanxoan:()=>({w:1500,h:1050,ground:'sand',night:1,sides:[['top',90,'promenade','
 maraton:()=>({w:1500,h:1000,ground:'plaza',road:.5,sides:[['top',110,'houses',''],['bottom',110,'houses','']],
   lamps:[[.2,.15],[.5,.15],[.8,.15],[.2,.85],[.5,.85],[.8,.85]],stalls:[[.5,.06,'water']],npcs:4,people:PEOPLE({max:6}),d:{runners:1}})
 };
+TPL.torre=()=>({w:1400,h:1100,ground:'grass',sides:[['top',280,'tower','Torre de Hércules'],['water',240]],
+  trees:[[.08,.3,.05],[.92,.3,.05],[.12,.75,.045],[.88,.7,.045]],lamps:[[.3,.2],[.7,.2],[.5,.55]],benches:[[.22,.5,0],[.78,.5,0]],npcs:6,
+  people:PEOPLE({max:7,rate:[1.2,2.6],hat:.3,fries:.25,sandwich:.3}),d:{gulls:3,boss:1,bossHp:7,wind:1,events:1}});
 const EXTRAS=['praia','estacion','entroido','sanxoan','maraton'];
 const MUSIC={campanario:'cidade',praza:'cidade',mercado:'cidade',parque:'cidade',porto:'mar',voda:'vals',romaria:'gaita',antipombas:'tren',
   mariapita:'cidade',obradoiro:'gaita',alameda:'cidade',portovigo:'mar',abastos:'cidade',placareial:'cidade',plazanueva:'charanga',
   praia:'mar',estacion:'tren',entroido:'charanga',sanxoan:'gaita',maraton:'charanga'};
-const CH=['campanario','praza','mercado','parque','porto','voda','romaria','antipombas'];
+const CH=['campanario','praza','mercado','parque','porto','voda','romaria','antipombas','praia','estacion','entroido','sanxoan','maraton','torre'];
+MUSIC.torre='mar';
 const CHD={
 campanario:{em:['🔔🥚🐣','🪶👀🍞'],goals:[['o_eat',5],['o_fly',1],['o_perch',1],['o_statue',1]],stars:[0,25,45],time:150},
 praza:{em:['🗿🍞🚶','👵🍞🧒'],goals:[['o_granny',1],['o_heads',3],['o_score',60]],stars:[60,110,160],time:100},
@@ -682,7 +693,13 @@ parque:{em:['🌳🕊️🕊️','🌿👀🐈'],goals:[['o_flock',6],['o_drink'
 porto:{em:['⚓🐟👑','🎯💩👑'],goals:[['o_boss',5]],stars:[40,90,140],time:120},
 voda:{em:['💒👰🤵','🍚🎩🍀'],goals:[['o_hats',5],['o_combo',3],['o_score',120]],stars:[120,180,250],time:110},
 romaria:{em:['🐙🎺🥟','🧒🎯🫘'],goals:[['o_heads',12],['o_score',150]],stars:[150,220,300],time:110},
-antipombas:{em:['🏛️📜🦅','🕊️🕊️🕊️👔'],goals:[['o_flock',8],['o_mayor',3]],stars:[80,150,220],time:130}
+antipombas:{em:['🏛️📜🦅','🕊️🕊️🕊️👔'],goals:[['o_flock',8],['o_mayor',3]],stars:[80,150,220],time:130},
+praia:{em:['🏖️☀️🦀','🧴😎🐦'],goals:[['o_k_sunbather',5],['o_eat',15],['o_score',100]],stars:[100,160,230],time:110},
+estacion:{em:['🚉🧳⏰','🚆⚠️🕊️'],goals:[['o_k_traveller',6],['o_combo',3],['o_score',120]],stars:[120,180,250],time:110},
+entroido:{em:['🎭🎉🥞','🤡🎭🦸'],goals:[['o_k_costume',8],['o_score',150]],stars:[150,220,300],time:110},
+sanxoan:{em:['🔥🐟🌙','🔥🚫🪶'],goals:[['o_eat',25],['o_heads',10],['o_score',150]],stars:[150,220,300],time:110},
+maraton:{em:['🏃‍♀️🏃🏁','🎯⏱️💨'],goals:[['o_k_runner',8],['o_score',120]],stars:[120,180,260],time:120},
+torre:{em:['🗼🌊👑','🕊️🕊️🕊️👑'],goals:[['o_boss',7],['o_flock',6]],stars:[100,170,240],time:140}
 };
 const DAILY=[
 {id:'mariapita',name:'Praza de María Pita',city:'A Coruña'},
@@ -1053,7 +1070,7 @@ function newGame(mode,id,opts){
     evT:rand(25,35),train:tpl.d.train?{state:'off',t:rand(8,14),x:0}:null,runT:0,tl:new Array(9).fill(0),grounded:false,flown:false,
     bossStole:false,slow:0,zfx:1,rush:false,moza:null,mozaT:rand(18,30),court:{n:0,t:0},bigCount:0,lastMult:1,hotCD:0,
     p:null,avoa:{cool:0,angry:0},theme:opts.theme||null,TH,thT:8,practice:!!opts.practice,decor:[]};
-  if(rule==='wind'){const a=rand(0,TAU);G.wind={x:Math.cos(a)*75,y:Math.sin(a)*75}}
+  if(rule==='wind'||tpl.d.wind){const a=rand(0,TAU);G.wind={x:Math.cos(a)*75,y:Math.sin(a)*75}}
   const {x0,y0,x1,y1}=W.walk;
   G.p={x:(x0+x1)/2,y:y0+(y1-y0)*.85,tx:0,ty:0,dir:-Math.PI/2,fly:false,alt:0,crop:1,peck:0,scare:0,coo:0,phase:0,flap:0,bob:0,
     moving:false,sta:100,tired:false,perch:null,dive:0,stun:0,prevFly:false,drinkCD:0,peckCD:0};
@@ -1067,7 +1084,7 @@ function newGame(mode,id,opts){
   for(let i=0;i<Math.min(3,SAVE.chicks||0);i++){const n=makeNpc();n.chick=true;n.follow=true;n.slot=i;n.x=G.p.x-20-i*14;n.y=G.p.y+10;n.tint='#e3cf9b';G.npcs.push(n)}
   for(const tr of W.trees)if(tr.kind===1&&tpl.d.cat)G.cats.push({tree:tr,x:tr.x,y:tr.y,state:'hide',t:0,cd:3,dir:0,blink:rand(0,3)});
   for(let i=0;i<(tpl.d.gulls||0);i++)G.gulls.push(makeGull());
-  if(tpl.d.boss)G.boss={x:(x0+x1)/2,y:y1-60,tx:0,ty:0,hp:5,alt:0,dir:0,flap:0,state:'roam',t:0,cd:4,hitT:0,gone:false};
+  if(tpl.d.boss)G.boss={x:(x0+x1)/2,y:y1-60,tx:0,ty:0,hp:tpl.d.bossHp||5,alt:0,dir:0,flap:0,state:'roam',t:0,cd:4,hitT:0,gone:false};
   if(tpl.d.hawk)G.hawk={state:'off',t:12,x:0,y:0};
   if(tpl.d.mayor)G.people.push(makePerson('mayor'));
   for(let i=0;i<(tpl.d.sling||0);i++)G.people.push(makePerson('sling'));
@@ -1545,7 +1562,7 @@ function personHit(q){
   else if(q.food==='fries'){key='tourist'}
   G.stats.heads++;if(isHat)G.stats.hats++;
   SAVE.tot.heads=(SAVE.tot.heads||0)+1;unlock('a_first');if(SAVE.tot.heads>=100)unlock('a_heads100');
-  albumAdd(key);say();vib(35);
+  G.stats['k_'+key]=(G.stats['k_'+key]||0)+1;albumAdd(key);say();vib(35);
   scoreHit(base,label,q.x,q.y,isHat);
 }
 function scoreHit(base,label,x,y,isHat,force){
@@ -1559,7 +1576,7 @@ function scoreHit(base,label,x,y,isHat,force){
 
 /* ---------- Obxectivos ---------- */
 function goalVal(k){const s=G.stats;return{o_score:G.score,o_eat:s.eat,o_heads:s.heads,o_statue:s.statue,o_granny:s.granny,o_perch:s.perch,o_fly:s.fly,
-  o_boss:s.boss,o_flock:s.flock,o_mayor:s.mayor,o_hats:s.hats,o_drink:s.drink,o_big:s.big,o_combo:s.comboMax}[k]||0}
+  o_boss:s.boss,o_flock:s.flock,o_mayor:s.mayor,o_hats:s.hats,o_drink:s.drink,o_big:s.big,o_combo:s.comboMax}[k]??(s[k.slice(2)]||0)}
 function checkGoals(){
   if(G.mode!=='story')return;
   let all=true,key='';
@@ -1888,8 +1905,27 @@ function drawLamp(l){
   ctx.fillStyle='#2f3338';circ(l.x,l.y,3);
   if(l.spikes){ctx.strokeStyle='#cfd3d8';ctx.lineWidth=1.3;for(let i=0;i<10;i++){const a=i/10*TAU;ctx.beginPath();ctx.moveTo(l.x+Math.cos(a)*4,l.y+Math.sin(a)*4);ctx.lineTo(l.x+Math.cos(a)*10,l.y+Math.sin(a)*10);ctx.stroke()}}
 }
+function drawTower(b){
+  const {x,y,w,h}=b;
+  ctx.fillStyle='#7f9a6a';ctx.fillRect(x,y,w,h);
+  ctx.fillStyle='#6f8a5c';for(let i=0;i<w;i+=37)ctx.fillRect(x+i,y+(i*13%40),18,6);
+  ctx.fillStyle='#9a958a';for(const [ox,oy,r] of[[.08,.6,30],[.18,.35,22],[.85,.55,34],[.94,.3,24],[.7,.85,20],[.3,.85,18]]){ctx.beginPath();ctx.ellipse(x+w*ox,y+h*oy,r,r*.7,.4,0,TAU);ctx.fill()}
+  const cx=x+w/2,cy=y+h*.48,S=Math.min(150,h*.55);
+  ctx.fillStyle='rgba(45,40,34,.3)';ctx.fillRect(cx-S/2+14,cy-S/2+16,S,S);
+  ctx.fillStyle='#b8ad97';ctx.fillRect(cx-S/2-22,cy-S/2-22,S+44,S+44);
+  ctx.fillStyle='#d8cfbd';ctx.fillRect(cx-S/2,cy-S/2,S,S);
+  ctx.strokeStyle='rgba(90,80,65,.35)';ctx.lineWidth=1.2;for(let k=cy-S/2+10;k<cy+S/2;k+=10){ctx.beginPath();ctx.moveTo(cx-S/2,k);ctx.lineTo(cx+S/2,k);ctx.stroke()}
+  ctx.strokeStyle='#a99e88';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-S/2,cy-S/2+S*.2);ctx.lineTo(cx+S/2,cy-S/2+S*.45);ctx.moveTo(cx-S/2,cy-S/2+S*.6);ctx.lineTo(cx+S/2,cy-S/2+S*.85);ctx.stroke();
+  ctx.fillStyle='#e9e2d2';ctx.fillRect(cx-S*.28,cy-S*.28,S*.56,S*.56);
+  ctx.fillStyle='#5f6a74';ctx.beginPath();ctx.arc(cx,cy,S*.17,0,TAU);ctx.fill();
+  const k=.5+.5*Math.sin(performance.now()/500);ctx.fillStyle=`rgba(255,230,140,${.5+k*.5})`;ctx.beginPath();ctx.arc(cx,cy,S*.1,0,TAU);ctx.fill();
+  ctx.fillStyle='#3e454f';ctx.beginPath();ctx.arc(cx,cy,S*.04,0,TAU);ctx.fill();
+  if(b.label){ctx.font='800 22px Gluten, Nunito, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=5;ctx.strokeStyle='rgba(30,28,25,.55)';
+    ctx.strokeText(b.label,cx,y+h-24);ctx.fillStyle='#fbf8f0';ctx.fillText(b.label,cx,y+h-24);ctx.textBaseline='alphabetic'}
+}
 function drawBuilding(b){
   const {x,y,w,h,kind}=b;
+  if(kind==='tower'){drawTower(b);return}
   ctx.fillStyle='rgba(45,40,34,.25)';
   if(b.side==='top')ctx.fillRect(x,y+h,w,10);else if(b.side==='bottom')ctx.fillRect(x,y-6,w,6);else if(b.side==='left')ctx.fillRect(x+w,y,8,h);else ctx.fillRect(x-6,y,6,h);
   if(kind==='houses'||kind==='arcade'){
@@ -2075,7 +2111,7 @@ function show(id){for(const s of SCREENS)$(s).hidden=s!==id;
 function starStr(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
 function refreshMenu(){
   const st=Object.values(SAVE.stars).reduce((a,b)=>a+b,0);
-  $('mStorySub').textContent=`${t('chapter',Math.min(SAVE.unlocked,8))} · ${st}/24 ★`;
+  $('mStorySub').textContent=`${t('chapter',Math.min(SAVE.unlocked,CH.length))} · ${st}/${CH.length*3} ★`;
   const d=todayInfo();
   const thx=d.theme?`${t('th_'+d.theme)} · `:'';$('mDailyIco').textContent=d.theme?THEMES[d.theme].em:'📅';$('mRank').hidden=!rankOn();
   $('mDailySub').textContent=SAVE.daily&&SAVE.daily.key===d.key?`${thx}${t('dailyPlayed',SAVE.daily.score)}`:`${thx}${d.rule[1]} ${d.place.name}${d.place.city?', '+d.place.city:''}`;
@@ -2089,17 +2125,14 @@ function showList(mode){
   listMode=mode;const ul=$('listItems');ul.innerHTML='';
   $('listTitle').textContent=mode==='story'?t('story'):t('free');
   CH.forEach((id,i)=>{
+    if(i===8){const h=document.createElement('li');h.className='sectT';h.textContent=t('part2');ul.appendChild(h)}
     const li=document.createElement('li'),b=document.createElement('button');b.className='chbtn';
-    const locked=i+1>SAVE.unlocked;b.disabled=locked;
+    const locked=i+1>SAVE.unlocked&&!(mode==='free'&&EXTRAS.includes(id));b.disabled=locked;
     const right=locked?'🔒':(mode==='story'?starStr(SAVE.stars[id]||0):(SAVE.best[id]!=null?t('best',SAVE.best[id]):''));
     b.innerHTML=`<span class="n">${i+1}</span><span></span><span class="${mode==='story'?'st':'bs'}">${right}</span>`;
     b.children[1].textContent=t('p_'+id);
     b.addEventListener('click',()=>{ac();if(mode==='story')openChapter(i);else startFree(id)});
     li.appendChild(b);ul.appendChild(li)});
-  if(mode==='free'){const h=document.createElement('li');h.className='sectT';h.textContent=t('extras');ul.appendChild(h);
-    EXTRAS.forEach(id=>{const li=document.createElement('li'),b=document.createElement('button');b.className='chbtn';
-      b.innerHTML=`<span class="n">★</span><span></span><span class="bs">${SAVE.best[id]!=null?t('best',SAVE.best[id]):''}</span>`;b.children[1].textContent=t('p_'+id);
-      b.addEventListener('click',()=>{ac();startFree(id)});li.appendChild(b);ul.appendChild(li)})}
   show('sList');
 }
 let pending=null;
@@ -2132,9 +2165,9 @@ function endGame(win){
   $('endShare').hidden=true;
   if(g.mode==='story'){
     if(win){stars=1+(total>=g.stars[1]?1:0)+(total>=g.stars[2]?1:0);SAVE.stars[g.id]=Math.max(SAVE.stars[g.id]||0,stars);
-      SAVE.unlocked=Math.max(SAVE.unlocked,g.idx+2);save();S_.win();if(totalStars()>=24)unlock('a_stars');
-      title=g.idx===7?t('final'):t('win');
-      if(g.idx<7)add('green',t('nextch'),()=>openChapter(g.idx+1));
+      SAVE.unlocked=Math.max(SAVE.unlocked,g.idx+2);save();S_.win();if(totalStars()>=CH.length*3)unlock('a_stars');
+      title=g.idx===CH.length-1?t('final'):(g.idx===7?t('part1'):t('win'));
+      if(g.idx<CH.length-1)add('green',t('nextch'),()=>openChapter(g.idx+1));
       add('ghost',t('retry'),()=>openChapter(g.idx));}
     else{title=t('fail');add('green',t('retry'),()=>openChapter(g.idx))}
   }else if(g.mode==='free'){
@@ -2225,7 +2258,7 @@ function showInfo(kind,from){infoKind=kind;if(from)infoFrom=from;const body=$('i
   $('infoTitle').textContent=t({look:'look',ach:'ach',album:'album',set:'settings',cal:'cal',rank:'rank'}[kind]);
   if(kind==='look'){
     const cvp=document.createElement('canvas');cvp.id='preview';cvp.width=400;cvp.height=260;body.appendChild(cvp);
-    const ts=totalStars();const stars=document.createElement('p');stars.style.cssText='text-align:center;margin:0 0 4px;font-weight:800;color:#d79a48';stars.textContent='★ '+ts+'/24';body.appendChild(stars);
+    const ts=totalStars();const stars=document.createElement('p');stars.style.cssText='text-align:center;margin:0 0 4px;font-weight:800;color:#d79a48';stars.textContent='★ '+ts+'/'+(CH.length*3);body.appendChild(stars);
     const sec=(title,items,cur,key,render)=>{const h=document.createElement('h3');h.textContent=title;body.appendChild(h);const d=document.createElement('div');d.className='opts';
       for(const it of items){const b=document.createElement('button');b.className='opt'+(cur===it.id?' on':'');const lock=(it.cost||0)>ts;b.disabled=lock;b.innerHTML=render(it,lock);
         if(lock)b.title=t('needStars',it.cost);b.addEventListener('click',()=>{SAVE.look[key]=it.id;save();showInfo('look')});d.appendChild(b)}body.appendChild(d)};
@@ -2319,6 +2352,22 @@ $('mCal').addEventListener('click',()=>showInfo('cal','sMenu'));
 $('mRank').addEventListener('click',()=>showInfo('rank','sMenu'));
 $('infoBack').addEventListener('click',()=>show(infoFrom));
 window.addEventListener('resize',resize);
+
+/* ---------- Versión ---------- */
+const APP_VERSION='1.2.0';
+const VTXT={gl:'Hai unha versión nova ({n}) · Actualizar',es:'Hay una versión nueva ({n}) · Actualizar',ca:'Hi ha una versió nova ({n}) · Actualitzar',eu:'Bertsio berria dago ({n}) · Eguneratu'};
+function showVersion(){$('ver').textContent='v'+APP_VERSION}
+function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)-(y[i]||0)}return 0}
+async function checkVersion(){
+  if(location.protocol!=='https:'&&location.protocol!=='http:')return;
+  try{const r=await fetch('version.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const m=(await r.text()).match(/['"](\d+\.\d+\.\d+)['"]/);if(!m||vcmp(m[1],APP_VERSION)<=0)return;
+    const b=$('newVer');b.textContent='✨ '+(VTXT[lang]||VTXT.gl).replace('{n}','v'+m[1]);b.hidden=false;
+    b.onclick=async()=>{b.disabled=true;try{const rs=await navigator.serviceWorker.getRegistrations();for(const x of rs)await x.unregister()}catch(e){}
+      try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
+  }catch(e){}
+}
+showVersion();setTimeout(checkVersion,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
 
 /* ---------- Arranque ---------- */
 resize();

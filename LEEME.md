@@ -61,6 +61,18 @@ Si no pegas la clave, el juego funciona igual, pero sin ranking (el botón de Ra
 
 Listo: el juego estará en **https://rucurru.vercel.app** y el ranking en **https://rucurru.vercel.app/ranking.html**.
 
+## Número de versión
+
+Abajo del menú, junto a «by ancho», sale la versión que tienes abierta (por ejemplo **v1.1.0**). Así sabes si en Vercel está la última.
+
+Además, el juego mira si en Vercel hay una versión más nueva que la que tienes abierta. Si la hay, aparece en el menú un botón amarillo **«Hai unha versión nova · Actualizar»**: al tocarlo se descarga y se recarga.
+
+Cada vez que yo te pase una versión nueva, el número ya vendrá cambiado en los dos sitios donde está:
+- `index.html` → `const APP_VERSION='1.1.0';`
+- `version.js` → `self.RUCURRU_VERSION = '1.1.0';`
+
+Si algún día lo cambias tú a mano, pon el mismo número en los dos.
+
 ## Cuando quieras cambiar algo
 
 Sube a GitHub el fichero nuevo con el mismo nombre (en el repositorio: **Add file** → **Upload files**, arrastrar, **Commit changes**). Vercel lo publica solo en unos segundos.
