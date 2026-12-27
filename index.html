@@ -2355,7 +2355,7 @@ $('infoBack').addEventListener('click',()=>show(infoFrom));
 window.addEventListener('resize',resize);
 
 /* ---------- Versión ---------- */
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.2.1';
 const VTXT={gl:'Hai unha versión nova ({n}) · Actualizar',es:'Hay una versión nueva ({n}) · Actualizar',ca:'Hi ha una versió nova ({n}) · Actualitzar',eu:'Bertsio berria dago ({n}) · Eguneratu'};
 function showVersion(){$('ver').textContent='v'+APP_VERSION}
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)-(y[i]||0)}return 0}
